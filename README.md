@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./logo.jpg" width="160" alt="paseo-skin logo" />
+</p>
+
 # paseo-skin
 
 Folder-based skins for [Paseo](https://paseo.sh): point it at a wallpaper or a video loop and the whole
