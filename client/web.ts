@@ -195,6 +195,11 @@ class WebRuntime implements Runtime {
   private problems = new Set<string>();
   private markReady = false;
   private tokenKey: string | null = null;
+  /**
+   * Paseo's own backdrop colours as computed `rgb()` strings. Plugin surfaces get the theme as
+   * literal hex (not our CSS variables), so a panel painted with one of these is backdrop too.
+   */
+  private literalBackdrops = new Set<string>();
   private scanTimer: number | null = null;
   private readonly cleanups: Listener[] = [];
 
@@ -303,6 +308,12 @@ class WebRuntime implements Runtime {
     const css = getComputedStyle(html);
     const original = (token: string) => css.getPropertyValue(`--colors-${token}`).trim();
     const base = hexToRgb(original("surface0"));
+    this.literalBackdrops = new Set(
+      ["surface0", "surface-workspace", "background"]
+        .map((token) => hexToRgb(original(token)))
+        .filter((rgb) => rgb !== null)
+        .map(([r, g, b]) => `rgb(${r}, ${g}, ${b})`),
+    );
     const dark = base === null ? window.matchMedia("(prefers-color-scheme: dark)").matches : luminance(base) < 0.4;
     const { manifest } = current.skin;
     const tokens = paseoTokens(manifest.colors?.[dark ? "dark" : "light"] ?? {});
@@ -358,7 +369,7 @@ class WebRuntime implements Runtime {
         const bg = this.backgroundOf(el, cs);
         const alpha = alphaOf(bg);
         if (alpha > 0) {
-          if (inRoot && (box.width * box.height >= area * BACKDROP_SHARE || bg === panel)) {
+          if (inRoot && (box.width * box.height >= area * BACKDROP_SHARE || bg === panel || this.literalBackdrops.has(bg))) {
             mark(el, CLEAR);
             this.originals.set(el, { bg, cls: el.className });
           } else {
