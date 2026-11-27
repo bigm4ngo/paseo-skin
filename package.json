@@ -1,0 +1,48 @@
+{
+  "name": "paseo-skin",
+  "version": "0.1.0",
+  "description": "Folder-based skins for Paseo: image or video backgrounds, translucent panels, colours, logo and ambient audio. A port of dsh-skin.",
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "theme",
+    "skin",
+    "wallpaper",
+    "background"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigm4ngo/paseo-skin.git"
+  },
+  "homepage": "https://github.com/bigm4ngo/paseo-skin#readme",
+  "bugs": {
+    "url": "https://github.com/bigm4ngo/paseo-skin/issues"
+  },
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "test": "tsx --test tests/*.test.mts"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.17.4",
+    "@types/node": "^22.20.6",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
