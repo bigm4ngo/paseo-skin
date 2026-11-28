@@ -21,6 +21,7 @@
   },
   "files": [
     "paseo-plugin.json",
+    "logo.png",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
     "index.client.tsx",

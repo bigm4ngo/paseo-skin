@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.jpg" width="160" alt="paseo-skin logo" />
+  <img src="./logo.png" width="160" alt="paseo-skin logo" />
 </p>
 
 # paseo-skin

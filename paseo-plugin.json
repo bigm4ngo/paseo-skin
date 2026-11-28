@@ -2,6 +2,7 @@
   "id": "paseo-skin",
   "name": "Skins",
   "description": "Folder-based skins: image or video backgrounds, translucent panels, colours, logo and ambient audio. Compatible with dsh-skin skins.",
+  "icon": "logo.png",
   "requirements": {
     "paseo": ">=0.17.4"
   }
