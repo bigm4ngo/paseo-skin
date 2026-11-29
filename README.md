@@ -12,6 +12,13 @@ This is a port of **[dsh-skin](https://github.com/bigm4ngo/dsh-skin)**, the skin
 Harness Web, to Paseo. It reads the same folders and the same `skin.json` format, so an existing
 dsh-skin library works unchanged. Skin files are only ever read, never written.
 
+![Paseo with the Gilded Harbour skin applied in dark mode](assets/screenshot-harbour.png)
+
+<p align="center">
+  <img src="assets/screenshot-light.png" width="49%" alt="Matcha Morning skin in light mode with translucent multi-pane layout">
+  <img src="assets/screenshot-alpine.png" width="49%" alt="Alpine Dawn skin in dark mode with rounded frosted panels">
+</p>
+
 ## Requirements
 
 - Paseo **0.17.4** or later (daemon and app).
@@ -72,6 +79,8 @@ is listed but not applied, and the reason is shown under the picker. Press **Res
 editing a skin.
 
 ## Settings
+
+![Skins settings screen with Blue Hour Café active, showing folder scoping, shortcuts, and live look sliders](assets/screenshot-settings.png)
 
 | Control | What it does |
 | --- | --- |
